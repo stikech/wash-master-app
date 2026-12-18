@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(96.4% 0.009 115);
+  --foreground: oklch(21% 0.012 75);
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(21% 0.012 75);
+  --primary: oklch(41% 0.085 168);
+  --primary-foreground: oklch(99% 0.004 160);
+  --secondary: oklch(94.6% 0.011 115);
+  --secondary-foreground: oklch(28% 0.015 75);
+  --muted: oklch(95.2% 0.01 115);
+  --muted-foreground: oklch(47% 0.014 75);
+  --accent: oklch(93.8% 0.026 164);
+  --accent-foreground: oklch(31% 0.072 168);
+  --destructive: oklch(55% 0.165 24);
+  --destructive-foreground: oklch(99% 0 0);
+  --success: oklch(49% 0.115 156);
+  --warning: oklch(68% 0.13 72);
+  --border: oklch(89.5% 0.012 120);
+  --input: oklch(87.5% 0.012 120);
+  --ring: oklch(45% 0.085 168);
+  --sidebar: oklch(99% 0.005 110);
+  --sidebar-border: oklch(90.5% 0.01 120);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Telegram-inspired soft organic atmospheric canvas with subtle carpet-care line pattern */
+body {
+  background-color: #f3f5f1;
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(167, 212, 193, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 86% 14%, rgba(226, 219, 195, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 78% 86%, rgba(154, 206, 191, 0.30) 0%, transparent 50%),
+    radial-gradient(circle at 18% 84%, rgba(215, 224, 205, 0.38) 0%, transparent 46%),
+    linear-gradient(155deg, #f6f5ef 0%, #edf4f0 52%, #f3f1e9 100%);
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/tg-pattern.svg");
+  background-size: 260px 260px;
+  background-repeat: repeat;
+  opacity: 0.085;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  background-color: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(42, 94, 80, 0.11);
+  border-radius: 1.05rem;
+  box-shadow:
+    0 1px 2px rgba(24, 34, 29, 0.04),
+    0 12px 30px -18px rgba(24, 52, 42, 0.14);
+}
+
+.btn {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, oklch(43.5% 0.088 168) 0%, oklch(38.5% 0.086 168) 100%);
+  color: var(--primary-foreground);
+  box-shadow: 0 2px 6px rgba(18, 72, 57, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-0.5px);
+}
+
+.btn-outline {
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--foreground);
+  border: 1px solid rgba(42, 94, 80, 0.14);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: rgba(242, 247, 244, 0.95);
+  border-color: rgba(42, 94, 80, 0.24);
+}
+
+.btn-danger {
+  color: var(--destructive);
+  background-color: oklch(97% 0.02 24);
+  border: 1px solid oklch(90% 0.05 24);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: oklch(94% 0.035 24);
+}
+
+.btn-warning {
+  color: oklch(42% 0.11 65);
+  background-color: oklch(97% 0.03 80);
+  border: 1px solid oklch(88% 0.07 75);
+}
+
+.btn-warning:hover:not(:disabled) {
+  background-color: oklch(94% 0.05 80);
+}
+
+.field {
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--input);
+  width: 100%;
+  min-height: 2.5rem;
+  color: var(--foreground);
+  border-radius: 0.72rem;
+  outline: none;
+  padding: 0.5rem 0.82rem;
+  font-size: 0.875rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.field:focus {
+  background-color: #ffffff;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px oklch(45% 0.085 168 / 0.14);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  body::before {
+    display: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
