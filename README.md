@@ -1,5 +1,9 @@
 # WASH МАСТЕР — CRM и учёт цеха прачечной ковров
 
+🌐 **Живой сайт:** https://wash-master-app.vercel.app  
+📱 **Репозиторий / Android:** https://github.com/stikech/wash-master-app  
+☁️ **PWA-версия (TanStack Start + Supabase):** https://wash-master-three.vercel.app
+
 Веб-приложение на React + Vite + TypeScript + Tailwind CSS для управления прачечной ковров с разграничением прав по ролям, контролем кассы (наличные / Kaspi), расчётом сдельной зарплаты, мини-CRM, QR-бирками и интерактивным демо-режимом в 1 клик.
 
 ## Запуск локально
