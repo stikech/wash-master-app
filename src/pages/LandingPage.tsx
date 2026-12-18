@@ -5,10 +5,12 @@ import {
   Calculator,
   Camera,
   CheckCircle2,
+  Download,
   MessageCircle,
   Package,
   QrCode,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Truck,
   UserCheck,
@@ -146,6 +148,16 @@ export function LandingPage() {
                 <QrCode className="h-4 w-4 text-primary" />
                 QR-трекер клиента (№104)
               </button>
+              <a
+                href="https://github.com/stikech/wash-master-app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline px-5 py-3 text-sm sm:text-base"
+              >
+                <Smartphone className="h-4 w-4 text-primary" />
+                Скачать для Android
+                <Download className="h-4 w-4 text-muted-foreground" />
+              </a>
               <a
                 href="#demo-roles"
                 className="btn btn-outline px-4 py-3 text-sm sm:text-base"
